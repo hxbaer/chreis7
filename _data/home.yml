@@ -1,0 +1,22 @@
+# Startseite von chreis7.ch. Bearbeitung über Pages CMS (app.pagescms.org).
+seo_title: CHREIS7 – 1 von 12 Kreisen
+seo_description: CHREIS7 ist ein persönlicher Ort für Projekte aus dem Kreis 7 in Zürich, wo ich in Fluntern aufgewachsen bin.
+eyebrow: Zürich · Kreis 7 · Fluntern
+heading: 1 von 12.
+text: Zürich ist in zwölf Kreise aufgeteilt. Meiner ist der siebte, oben am Zürichberg zwischen Wald und See. CHREIS7 sammelt die Projekte, die von hier aus entstehen.
+map_source: "Kartengrundlage: Stadt Zürich, Open Data"
+map_legend: "Dunkelblau: Fluntern"
+cards:
+- num: "01"
+  title: About
+  text: Aufgewachsen in Fluntern, oben am Zürichberg.
+  url: /about/
+- num: "02"
+  title: Projects
+  text: Jedes Projekt mit eigener Nummer, wie eine Adresse.
+  url: /projects/
+- num: "03"
+  title: Contact
+  text: Für Ideen, Zusammenarbeit oder einfach einen Gruss.
+  url: /contact/
+card_link: Weiter →

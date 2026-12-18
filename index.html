@@ -1,0 +1,62 @@
+---
+layout: null
+---
+{%- assign d = site.data.home -%}
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+{% include head.html %}
+<title>{{ d.seo_title | escape }}</title>
+<meta name="description" content="{{ d.seo_description | escape }}">
+<link rel="canonical" href="{{ site.url }}/">
+<meta property="og:title" content="{{ d.seo_title | escape }}">
+<meta property="og:description" content="{{ d.seo_description | escape }}">
+<meta property="og:url" content="{{ site.url }}/">
+<style>
+  .hero { padding-top: 72px; padding-bottom: 88px; align-items: center; }
+  .hero .text { grid-column: span 5; display: flex; flex-direction: column; gap: 24px; }
+  .hero .card-map { grid-column: 7 / span 6; background: #fff; border: 1px solid var(--line); }
+  .map { display: block; width: 100%; height: auto; }
+  .map-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .cards { padding-bottom: 96px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #fff; border: 1px solid var(--line); transition: border-color .2s; }
+  .card:hover, .card:focus-visible { border-color: var(--blue); color: var(--ink); }
+  .card .n { font-size: 14px; font-weight: 700; color: var(--blue); }
+  .card .t { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  .card .x { font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .card .go { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 700; }
+  @media (max-width: 960px) {
+    .hero { padding-top: 40px; padding-bottom: 56px; }
+    .hero .text, .hero .card-map { grid-column: 1 / -1; }
+    .cards { grid-template-columns: 1fr; padding-bottom: 64px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html active="/" %}
+<main>
+  <section class="wrap grid hero">
+    <div class="text">
+      <p class="eyebrow">{{ d.eyebrow }}</p>
+      <h1 class="h1">{{ d.heading }}</h1>
+      <p class="lead">{{ d.text }}</p>
+    </div>
+    <figure class="card-map">
+      {% include map.svg %}
+      <figcaption class="map-cap"><span>{{ d.map_source }}</span><span>{{ d.map_legend }}</span></figcaption>
+    </figure>
+  </section>
+  <section class="wrap grid cards" aria-label="Bereiche">
+    {%- for c in d.cards %}
+    <a class="card" href="{{ c.url }}">
+      <span class="n">{{ c.num }}</span>
+      <span class="t">{{ c.title }}</span>
+      <span class="x">{{ c.text }}</span>
+      <span class="go">{{ d.card_link }}</span>
+    </a>
+    {%- endfor %}
+  </section>
+</main>
+{% include foot.html %}
+</body>
+</html>

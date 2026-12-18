@@ -1,0 +1,87 @@
+---
+layout: null
+permalink: /about/
+---
+{%- assign d = site.data.about -%}
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+{% include head.html %}
+<title>{{ d.seo_title | escape }}</title>
+<meta name="description" content="{{ d.seo_description | escape }}">
+<link rel="canonical" href="{{ site.url }}/about/">
+<meta property="og:title" content="{{ d.seo_title | escape }}">
+<meta property="og:description" content="{{ d.seo_description | escape }}">
+<meta property="og:url" content="{{ site.url }}/about/">
+<style>
+  .intro { padding-top: 88px; padding-bottom: 96px; }
+  .intro .head { grid-column: span 7; display: flex; flex-direction: column; gap: 24px; }
+  .intro .body { grid-column: 8 / span 5; align-self: end; }
+  .intro .h1 { font-size: clamp(56px, 6.6vw, 96px); }
+  .quarters { background: var(--blue); color: #fff; padding: 88px 0; }
+  .quarters .h2 { margin-bottom: 56px; }
+  .qgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .q { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+  .q .c { width: 120px; height: 120px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; }
+  .q.mine .c { background: #fff; color: var(--blue); border-color: #fff; }
+  .q .nm { font-size: 22px; font-weight: 700; }
+  .q .nt { font-size: 14px; min-height: 21px; }
+  .facts { padding-top: 96px; padding-bottom: 96px; }
+  .facts .h2 { font-size: clamp(30px, 3vw, 40px); margin-bottom: 40px; }
+  .fgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .f { border-top: 2px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .f .v { font-size: clamp(44px, 4.6vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .f .l { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .src { margin-top: 32px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 960px) {
+    .intro { padding-top: 48px; padding-bottom: 56px; }
+    .intro .head, .intro .body { grid-column: 1 / -1; }
+    .intro .h1 { font-size: clamp(40px, 11.5vw, 64px); }
+    .quarters { padding: 56px 0; }
+    .qgrid, .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+    .q .c { width: 96px; height: 96px; }
+    .facts { padding-top: 56px; padding-bottom: 64px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html active="/about/" %}
+<main>
+  <section class="wrap grid intro">
+    <div class="head">
+      <p class="eyebrow">{{ d.eyebrow }}</p>
+      <h1 class="h1">{{ d.heading }}</h1>
+    </div>
+    <div class="body">
+      {%- for p in d.paragraphs %}
+      <p class="lead">{{ p }}</p>
+      {%- endfor %}
+    </div>
+  </section>
+  <section class="quarters">
+    <div class="wrap">
+      <h2 class="h2">{{ d.quarters_heading }}</h2>
+      <div class="qgrid">
+        {%- for q in d.quarters %}
+        <div class="q{% if q.mine %} mine{% endif %}">
+          <span class="c">{{ q.num }}</span>
+          <span class="nm">{{ q.name }}</span>
+          <span class="nt">{{ q.note }}</span>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="wrap facts">
+    <h2 class="h2">{{ d.facts_heading }}</h2>
+    <div class="fgrid">
+      {%- for f in d.facts %}
+      <div class="f"><span class="v">{{ f.value }}</span><span class="l">{{ f.label }}</span></div>
+      {%- endfor %}
+    </div>
+    <p class="src">{{ d.facts_source }}</p>
+  </section>
+</main>
+{% include foot.html %}
+</body>
+</html>

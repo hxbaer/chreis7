@@ -1,0 +1,59 @@
+---
+layout: null
+permalink: /legal/
+---
+{%- assign d = site.data.legal -%}
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+{% include head.html %}
+<title>{{ d.seo_title | escape }}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{{ site.url }}/legal/">
+<style>
+  .legal { padding-top: 88px; padding-bottom: 96px; }
+  .legal .head { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+  .legal .h1 { font-size: clamp(44px, 6vw, 88px); }
+  .toc { grid-column: span 3; display: flex; flex-direction: column; gap: 10px; font-weight: 700; font-size: 15px; align-self: start; position: sticky; top: 24px; }
+  .docs { grid-column: 5 / span 8; display: flex; flex-direction: column; gap: 56px; max-width: 720px; }
+  .docs section { border-top: 2px solid var(--ink); padding-top: 24px; }
+  .docs h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .docs h3 { font-size: 17px; font-weight: 700; margin: 26px 0 8px; }
+  .docs p { font-size: 17px; line-height: 1.65; color: var(--text); }
+  .docs p + p { margin-top: 12px; }
+  .docs a { color: var(--blue); }
+  .upd { font-size: 14px; color: var(--muted); }
+  @media (max-width: 960px) {
+    .legal { padding-top: 48px; padding-bottom: 64px; }
+    .toc { grid-column: 1 / -1; position: static; flex-direction: row; gap: 20px; }
+    .docs { grid-column: 1 / -1; gap: 40px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html active="/legal/" %}
+<main>
+  <div class="wrap grid legal">
+    <div class="head">
+      <p class="eyebrow">{{ d.eyebrow }}</p>
+      <h1 class="h1">{{ d.heading }}</h1>
+    </div>
+    <nav class="toc" aria-label="Inhalt">
+      {%- for sec in d.sections %}
+      <a href="#{{ sec.anchor }}">{{ sec.title }}</a>
+      {%- endfor %}
+    </nav>
+    <div class="docs">
+      {%- for sec in d.sections %}
+      <section id="{{ sec.anchor }}">
+        <h2>{{ sec.title }}</h2>
+        {{ sec.body }}
+      </section>
+      {%- endfor %}
+      <p class="upd">Stand: {{ d.updated }}</p>
+    </div>
+  </div>
+</main>
+{% include foot.html %}
+</body>
+</html>

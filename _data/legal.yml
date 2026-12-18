@@ -1,0 +1,31 @@
+# Impressum und Datenschutz von chreis7.ch. Bearbeitung über Pages CMS (app.pagescms.org).
+seo_title: Impressum & Datenschutz – CHREIS7
+eyebrow: Legal
+heading: Impressum & Datenschutz
+sections:
+- title: Impressum
+  anchor: impressum
+  body: |-
+    <h3>Anbieter</h3>
+    <p>CHREIS7 Studio<br>Zürich, Schweiz</p>
+    <h3>Kontakt</h3>
+    <p>E-Mail: <a href="mailto:hoi@chreis7.ch">hoi@chreis7.ch</a></p>
+    <h3>Verantwortlich für den Inhalt</h3>
+    <p>CHREIS7 Studio, Adresse wie oben.</p>
+    <h3>Haftung</h3>
+    <p>Die Inhalte dieser Website werden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Für die Inhalte verlinkter externer Seiten sind ausschliesslich deren Betreiber verantwortlich.</p>
+    <p>Alle Inhalte, insbesondere Logo, Bilder und Texte, sind urheberrechtlich geschützt. Jede Verwendung bedarf der vorherigen Zustimmung. Die Karte beruht auf Geodaten der Stadt Zürich (Open Data).</p>
+- title: Datenschutz
+  anchor: datenschutz
+  body: |-
+    <h3>1 · Verantwortliche Stelle</h3>
+    <p>CHREIS7 Studio, Zürich, Schweiz · <a href="mailto:hoi@chreis7.ch">hoi@chreis7.ch</a></p>
+    <h3>2 · Hosting und Server-Logs</h3>
+    <p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., USA. Beim Aufruf der Seiten verarbeitet der Hoster technisch notwendige Daten in Server-Logdateien: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Referrer, Browser und Betriebssystem. Dies dient dem sicheren und stabilen Betrieb der Website (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). GitHub, Inc. ist unter dem EU-U.S. Data Privacy Framework zertifiziert.</p>
+    <h3>3 · Keine Cookies, kein Tracking</h3>
+    <p>Diese Website setzt keine Cookies und nutzt keine Analyse-, Tracking- oder Werbedienste. Schriften, Bilder und Skripte werden direkt von dieser Website geladen. Es wird keine Verbindung zu Google Fonts, Content Delivery Networks oder anderen Drittanbietern aufgebaut.</p>
+    <h3>4 · Kontaktformular und E-Mail</h3>
+    <p>Wenn du das Kontaktformular nutzt, werden Name, E-Mail-Adresse und Nachricht über den Formulardienst FormSubmit (formsubmit.co) übermittelt und per E-Mail zugestellt. Die Daten werden nur zur Beantwortung deiner Anfrage verwendet und nicht zu anderen Zwecken weitergegeben. Dasselbe gilt, wenn du per E-Mail Kontakt aufnimmst.</p>
+    <h3>5 · Deine Rechte</h3>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine formlose E-Mail genügt. Zudem kannst du dich bei einer Aufsichtsbehörde beschweren: in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB), in der EU bei der Behörde deines Wohnorts.</p>
+updated: Dezember 2026

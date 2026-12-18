@@ -1,0 +1,31 @@
+# Seite About von chreis7.ch. Bearbeitung über Pages CMS (app.pagescms.org).
+seo_title: About – CHREIS7
+seo_description: Aufgewachsen in Fluntern, oben am Zürichberg. Woher der Name CHREIS7 kommt.
+eyebrow: 01 · About
+heading: Aufgewachsen<br>in Fluntern.
+paragraphs:
+- Fluntern liegt oben am Zürichberg, zwischen Wald, Zoo und Universität. Hier bin ich aufgewachsen. Der Name CHREIS7 kommt vom Kreis, zu dem das Quartier gehört.
+- Heute lebe ich nicht mehr hier, aber der Blick von hier oben ist geblieben. Davon handelt diese Seite.
+quarters_heading: Vier Quartiere. Eines davon ist meins.
+quarters:
+- num: "7.1"
+  name: Fluntern
+  note: Hier aufgewachsen
+  mine: true
+- num: "7.2"
+  name: Hottingen
+- num: "7.3"
+  name: Hirslanden
+- num: "7.4"
+  name: Witikon
+facts_heading: Fluntern in Zahlen
+facts:
+- value: "49"
+  label: Brunnen im Quartier
+- value: "14"
+  label: davon mit Quellwasser
+- value: "1893"
+  label: eingemeindet, vorher eine eigene Gemeinde
+- value: "556 m"
+  label: Wetterstation Zürich/Fluntern
+facts_source: "Quellen: Quartierspiegel Fluntern 2022, Stadt Zürich; MeteoSchweiz"

@@ -1,0 +1,80 @@
+---
+layout: null
+permalink: /contact/
+---
+{%- assign d = site.data.contact -%}
+{%- assign s = site.data.site -%}
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+{% include head.html %}
+<title>{{ d.seo_title | escape }}</title>
+<meta name="description" content="{{ d.seo_description | escape }}">
+<link rel="canonical" href="{{ site.url }}/contact/">
+<meta property="og:title" content="{{ d.seo_title | escape }}">
+<meta property="og:description" content="{{ d.seo_description | escape }}">
+<meta property="og:url" content="{{ site.url }}/contact/">
+<style>
+  .contact { padding-top: 88px; padding-bottom: 112px; }
+  .contact .head { grid-column: span 6; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .contact .h1 { font-size: clamp(56px, 6.6vw, 96px); }
+  .mail { font-size: 26px; font-weight: 700; border-bottom: 3px solid var(--blue); padding-bottom: 4px; }
+  .cf { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 20px; }
+  .fld { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; }
+  .fld input, .fld textarea { width: 100%; font: 400 17px/1.5 "Inter Tight", Arial, sans-serif; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 0; padding: 14px 16px; }
+  .fld textarea { min-height: 160px; resize: vertical; }
+  .fld input:focus, .fld textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .cf .btn { align-self: flex-start; }
+  .cf .msg { font-size: 16px; line-height: 1.5; min-height: 24px; }
+  .cf .msg.ok { color: var(--blue); font-weight: 700; }
+  @media (max-width: 960px) {
+    .contact { padding-top: 48px; padding-bottom: 72px; row-gap: 48px; }
+    .contact .head, .cf { grid-column: 1 / -1; }
+    .contact .h1 { font-size: clamp(56px, 6.6vw, 96px); }
+  .mail { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html active="/contact/" %}
+<main>
+  <section class="wrap grid contact">
+    <div class="head">
+      <p class="eyebrow">{{ d.eyebrow }}</p>
+      <h1 class="h1">{{ d.heading }}</h1>
+      <p class="lead">{{ d.text }}</p>
+      <a class="mail" href="mailto:{{ s.email }}">{{ s.email }}</a>
+    </div>
+    <form class="cf" id="cf" novalidate>
+      <label class="fld">{{ d.label_name }}<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+      <label class="fld">{{ d.label_email }}<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+      <label class="fld">{{ d.label_message }}<textarea name="message" required maxlength="2000"></textarea></label>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">{{ d.button }}</button>
+      <p class="msg" id="cf-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+{% include foot.html %}
+<script>
+(function(){
+  var f=document.getElementById('cf'),msg=document.getElementById('cf-msg'),btn=f.querySelector('button');
+  var T={sending:{{ d.sending | jsonify }},thanks:{{ d.thanks | jsonify }},error:{{ d.error | jsonify }}};
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.reportValidity())return;
+    if(f._honey.value)return;
+    var n=f.name.value.trim(),m=f.email.value.trim(),t=f.message.value.trim();
+    btn.disabled=true;msg.className='msg';msg.textContent=T.sending;
+    fetch('https://formsubmit.co/ajax/{{ s.email }}',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:n,email:m,message:t,_subject:'CHREIS7 · Nachricht von '+n,_replyto:m,_template:'table',_captcha:'false'})})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(){f.reset();msg.className='msg ok';msg.textContent=T.thanks;})
+    .catch(function(){msg.textContent=T.error;})
+    .then(function(){btn.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>

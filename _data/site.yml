@@ -1,0 +1,15 @@
+# Allgemeine Angaben für alle Seiten von chreis7.ch. Bearbeitung über Pages CMS (app.pagescms.org).
+email: hoi@chreis7.ch
+nav:
+- num: "01"
+  label: About
+  url: /about/
+- num: "02"
+  label: Projects
+  url: /projects/
+- num: "03"
+  label: Contact
+  url: /contact/
+footer_text: CHREIS7 · Fluntern, Zürich · 47.38° N, 8.56° E
+legal_label: Legal
+share_image: /images/og.jpg

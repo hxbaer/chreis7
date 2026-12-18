@@ -1,0 +1,40 @@
+---
+layout: null
+permalink: /404.html
+---
+{%- assign d = site.data.notfound -%}
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+{% include head.html %}
+<title>{{ d.seo_title | escape }}</title>
+<meta name="robots" content="noindex">
+<style>
+  .nf { padding-top: 96px; padding-bottom: 120px; align-items: center; }
+  .nf .text { grid-column: span 7; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .nf .badge { grid-column: 9 / span 4; justify-self: center; width: min(100%, 300px); aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--ink); display: flex; align-items: center; justify-content: center; font-size: clamp(80px, 9vw, 128px); font-weight: 800; letter-spacing: -0.05em; color: var(--ink); }
+  .nf .lead { max-width: 520px; }
+  .nf .btn { margin-top: 8px; }
+  @media (max-width: 960px) {
+    .nf { padding-top: 48px; padding-bottom: 72px; row-gap: 40px; }
+    .nf .text { grid-column: 1 / -1; }
+    .nf .badge { grid-column: 1 / -1; justify-self: start; width: 160px; font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html %}
+<main>
+  <section class="wrap grid nf">
+    <div class="text">
+      <p class="eyebrow">{{ d.eyebrow }}</p>
+      <h1 class="h1">{{ d.heading }}</h1>
+      <p class="lead">{{ d.text }}</p>
+      <a class="btn" href="/">{{ d.button }}</a>
+    </div>
+    <div class="badge" aria-hidden="true">13</div>
+  </section>
+</main>
+{% include foot.html %}
+</body>
+</html>

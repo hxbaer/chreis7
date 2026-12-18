@@ -1,0 +1,11 @@
+{%- assign s = site.data.site -%}
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="CHREIS7, zur Startseite"><span class="dot" aria-hidden="true">7</span>CHREIS7</a>
+    <nav class="nav" aria-label="Hauptmenü">
+      {%- for item in s.nav %}
+      <a href="{{ item.url }}"{% if item.url == include.active %} aria-current="page"{% endif %}><span class="num">{{ item.num }}</span> {{ item.label }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>
