@@ -1,0 +1,146 @@
+# Pages CMS – https://app.pagescms.org (Login mit GitHub, Repo hxbaer/chreis7 wählen)
+media:
+  input: images
+  output: /images
+  extensions: [webp, jpg, jpeg, png]
+content:
+  - name: site
+    label: Allgemein (Menü, Footer, E-Mail)
+    type: file
+    path: _data/site.yml
+    fields:
+      - { name: email, label: E-Mail-Adresse (auch Empfänger des Kontaktformulars), type: string }
+      - name: nav
+        label: Menü
+        type: object
+        list: true
+        fields:
+          - { name: num, label: Nummer, type: string }
+          - { name: label, label: Bezeichnung, type: string }
+          - { name: url, label: Link, type: string }
+      - { name: footer_text, label: Text im Footer, type: string }
+      - { name: legal_label, label: Link zum Impressum, type: string }
+      - { name: share_image, label: Vorschaubild für geteilte Links (1200 × 630 px), type: image }
+  - name: home
+    label: Startseite
+    type: file
+    path: _data/home.yml
+    fields:
+      - { name: seo_title, label: Titel im Browser-Tab, type: string }
+      - { name: seo_description, label: Beschreibung für Google, type: text }
+      - { name: eyebrow, label: Zeile über der Überschrift, type: string }
+      - { name: heading, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: map_source, label: Quelle unter der Karte, type: string }
+      - { name: map_legend, label: Legende unter der Karte, type: string }
+      - name: cards
+        label: Kacheln
+        type: object
+        list: true
+        fields:
+          - { name: num, label: Nummer, type: string }
+          - { name: title, label: Titel, type: string }
+          - { name: text, label: Text, type: string }
+          - { name: url, label: Link, type: string }
+      - { name: card_link, label: Linktext in den Kacheln, type: string }
+  - name: about
+    label: About
+    type: file
+    path: _data/about.yml
+    fields:
+      - { name: seo_title, label: Titel im Browser-Tab, type: string }
+      - { name: seo_description, label: Beschreibung für Google, type: text }
+      - { name: eyebrow, label: Zeile über der Überschrift, type: string }
+      - { name: heading, label: "Überschrift (<br> = Zeilenumbruch)", type: string }
+      - { name: paragraphs, label: Absätze, type: text, list: true }
+      - { name: quarters_heading, label: Überschrift Quartiere, type: string }
+      - name: quarters
+        label: Quartiere
+        type: object
+        list: true
+        fields:
+          - { name: num, label: Nummer, type: string }
+          - { name: name, label: Name, type: string }
+          - { name: note, label: Notiz, type: string }
+          - { name: mine, label: Hervorheben, type: boolean }
+      - { name: facts_heading, label: Überschrift Zahlen, type: string }
+      - name: facts
+        label: Zahlen
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Zahl, type: string }
+          - { name: label, label: Beschreibung, type: string }
+      - { name: facts_source, label: Quellenangabe, type: string }
+  - name: projects
+    label: Projects
+    type: file
+    path: _data/projects.yml
+    fields:
+      - { name: seo_title, label: Titel im Browser-Tab, type: string }
+      - { name: seo_description, label: Beschreibung für Google, type: text }
+      - { name: eyebrow, label: Zeile über der Überschrift, type: string }
+      - { name: heading, label: Überschrift, type: string }
+      - { name: intro, label: Einleitung, type: text }
+      - name: items
+        label: Projekte
+        type: object
+        list: true
+        description: Nummer selbst vergeben (7.01, 7.02 …).
+        fields:
+          - { name: num, label: Nummer, type: string }
+          - { name: title, label: Name, type: string }
+          - { name: text, label: Beschreibung, type: text }
+          - { name: meta, label: Kategorie, type: string }
+          - { name: link_label, label: Linktext, type: string }
+          - { name: url, label: Link, type: string }
+  - name: contact
+    label: Contact
+    type: file
+    path: _data/contact.yml
+    fields:
+      - { name: seo_title, label: Titel im Browser-Tab, type: string }
+      - { name: seo_description, label: Beschreibung für Google, type: text }
+      - { name: eyebrow, label: Zeile über der Überschrift, type: string }
+      - { name: heading, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: label_name, label: Feld Name, type: string }
+      - { name: label_email, label: Feld E-Mail, type: string }
+      - { name: label_message, label: Feld Nachricht, type: string }
+      - { name: button, label: Button, type: string }
+      - { name: sending, label: Meldung beim Senden, type: string }
+      - { name: thanks, label: Danke-Meldung, type: text }
+      - { name: error, label: Fehlermeldung, type: text }
+  - name: legal
+    label: Impressum & Datenschutz
+    type: file
+    path: _data/legal.yml
+    fields:
+      - { name: seo_title, label: Titel im Browser-Tab, type: string }
+      - { name: eyebrow, label: Zeile über der Überschrift, type: string }
+      - { name: heading, label: Überschrift, type: string }
+      - name: sections
+        label: Abschnitte
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: anchor, label: Sprungmarke, type: string }
+          - { name: body, label: Inhalt (HTML), type: code }
+      - { name: updated, label: Stand, type: string }
+  - name: notfound
+    label: Fehlerseite (404)
+    type: file
+    path: _data/notfound.yml
+    fields:
+      - { name: seo_title, label: Titel im Browser-Tab, type: string }
+      - { name: eyebrow, label: Zeile über der Überschrift, type: string }
+      - { name: heading, label: Überschrift, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: button, label: Button, type: string }
+  - name: sitemap
+    label: Sitemap
+    type: file
+    path: _data/sitemap.yml
+    fields:
+      - { name: pages, label: Seiten, type: string, list: true }

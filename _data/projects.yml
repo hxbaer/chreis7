@@ -1,0 +1,19 @@
+# Seite Projects von chreis7.ch. Bearbeitung über Pages CMS (app.pagescms.org).
+seo_title: Projects – CHREIS7
+seo_description: Projekte aus dem Kreis 7, jedes mit eigener Nummer wie eine Adresse. Darunter MR. BAER und Maison Baer.
+eyebrow: 02 · Projects
+heading: Projects
+intro: Jedes Projekt bekommt eine Nummer im Kreis 7, wie eine Adresse. 7.01 war das erste, weitere kommen dazu.
+items:
+- num: "7.01"
+  title: MR. BAER
+  text: Ein digitales Journal über ein ruhigeres Leben. Less noise. More life.
+  meta: Journal
+  link_label: mrbaer.ch ↗
+  url: https://www.mrbaer.ch
+- num: "7.02"
+  title: Maison Baer
+  text: Ein privater Dinner Club in Zürich. Ein langer Abend und ein Menü, das nie zweimal serviert wird.
+  meta: Dinner Club
+  link_label: maisonbaer.ch ↗
+  url: https://www.maisonbaer.ch

@@ -1,0 +1,62 @@
+---
+layout: null
+permalink: /projects/
+---
+{%- assign d = site.data.projects -%}
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+{% include head.html %}
+<title>{{ d.seo_title | escape }}</title>
+<meta name="description" content="{{ d.seo_description | escape }}">
+<link rel="canonical" href="{{ site.url }}/projects/">
+<meta property="og:title" content="{{ d.seo_title | escape }}">
+<meta property="og:description" content="{{ d.seo_description | escape }}">
+<meta property="og:url" content="{{ site.url }}/projects/">
+<style>
+  .intro { padding-top: 88px; padding-bottom: 56px; align-items: end; }
+  .intro .head { grid-column: span 7; display: flex; flex-direction: column; gap: 20px; }
+  .intro .lead { grid-column: 8 / span 5; }
+  .list { padding-bottom: 96px; display: flex; flex-direction: column; }
+  .row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 180px 170px; gap: 24px; align-items: baseline; padding: 32px 0; border-top: 1px solid var(--ink); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  a.row:hover .t, a.row:focus-visible .t { color: var(--blue); }
+  .row .n { font-size: 18px; font-weight: 700; color: var(--blue); }
+  .row .main { display: flex; flex-direction: column; gap: 8px; }
+  .row .t { font-size: clamp(30px, 3vw, 40px); font-weight: 800; letter-spacing: -0.03em; color: var(--ink); transition: color .2s; }
+  .row .x { font-size: 17px; line-height: 1.55; color: var(--muted); }
+  .row .m { font-size: 14px; color: var(--muted); }
+  .row .go { font-size: 15px; font-weight: 700; text-align: right; color: var(--ink); }
+  @media (max-width: 960px) {
+    .intro { padding-top: 48px; padding-bottom: 32px; }
+    .intro .head, .intro .lead { grid-column: 1 / -1; }
+    .row { grid-template-columns: 1fr; gap: 8px; padding: 26px 0; }
+    .row .go { text-align: left; margin-top: 6px; }
+    .list { padding-bottom: 64px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html active="/projects/" %}
+<main>
+  <section class="wrap grid intro">
+    <div class="head">
+      <p class="eyebrow">{{ d.eyebrow }}</p>
+      <h1 class="h1">{{ d.heading }}</h1>
+    </div>
+    <p class="lead">{{ d.intro }}</p>
+  </section>
+  <section class="wrap list" aria-label="Projektliste">
+    {%- for p in d.items %}
+    <a class="row" href="{{ p.url }}" target="_blank" rel="noopener">
+      <span class="n">{{ p.num }}</span>
+      <span class="main"><span class="t">{{ p.title }}</span><span class="x">{{ p.text }}</span></span>
+      <span class="m">{{ p.meta }}</span>
+      <span class="go">{{ p.link_label }}</span>
+    </a>
+    {%- endfor %}
+  </section>
+</main>
+{% include foot.html %}
+</body>
+</html>
