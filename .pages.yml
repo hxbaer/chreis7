@@ -31,8 +31,6 @@ content:
       - { name: eyebrow, label: Zeile über der Überschrift, type: string }
       - { name: heading, label: Überschrift, type: string }
       - { name: text, label: Text, type: text }
-      - { name: map_source, label: Quelle unter der Karte, type: string }
-      - { name: map_legend, label: Legende unter der Karte, type: string }
       - name: cards
         label: Kacheln
         type: object

@@ -4,8 +4,6 @@ seo_description: CHREIS7 ist ein persönlicher Ort für Projekte aus dem Kreis 7
 eyebrow: Zürich · Kreis 7 · Fluntern
 heading: 1 von 12.
 text: Zürich ist in zwölf Kreise aufgeteilt. Meiner ist der siebte, oben am Zürichberg zwischen Wald und See. CHREIS7 sammelt die Projekte, die von hier aus entstehen.
-map_source: "Kartengrundlage: Stadt Zürich, Open Data"
-map_legend: "Dunkelblau: Fluntern"
 cards:
 - num: "01"
   title: About
